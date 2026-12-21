@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Global University Finance Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="CampusAtlas home" data-action="home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span><strong>CampusAtlas</strong><small>Global education finance</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="universities">Universities</button>
+        <button class="nav-link" data-view="courses">Courses</button>
+        <button class="nav-link" data-view="banks">Banks &amp; lenders</button>
+        <button class="nav-link" data-view="insights">Insights</button>
+      </nav>
+      <div class="header-actions">
+        <label class="display-currency"><span>Display</span>
+          <select id="display-currency" aria-label="Fee display currency">
+            <option value="native">Native</option><option value="INR">INR ₹</option><option value="USD">USD $</option>
+          </select>
+        </label>
+        <button class="icon-button" data-action="theme" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button>
+        <button class="button button-primary" data-action="upload">↥ <span>Reload / Upload Excel</span></button>
+        <input id="file-input" type="file" accept=".xlsx,.xls,.xlsm" hidden>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section id="loading-state" class="loading-state" aria-live="polite">
+        <div class="loader"></div><h1>Preparing your university portal</h1>
+        <p id="loading-message">Looking for <strong>data univerty website.xlsx</strong>…</p>
+        <div class="progress-track"><span id="load-progress"></span></div>
+        <button class="button button-primary" data-action="upload">Choose an Excel workbook</button>
+        <p class="muted small">For automatic loading, place the workbook beside this page and run it on localhost or a static web server.</p>
+      </section>
+      <section id="portal" hidden>
+        <div id="view-root"></div>
+      </section>
+      <div id="drop-overlay" class="drop-overlay" hidden><div><span>＋</span><h2>Drop your workbook to load it</h2><p>Excel .xlsx, .xls or .xlsm</p></div></div>
+    </main>
+    <footer class="footer"><span>CampusAtlas <span class="dot">·</span> University, tuition &amp; education loan research</span><span id="data-status">Waiting for workbook</span></footer>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
